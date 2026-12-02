@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111b22"><meta name="description" content="Vehicle Service Center Management System">
+<title>Forge Service | Workshop management</title><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="#"><span class="brand-mark">F<span>+</span></span><span><b>FORGE</b><small>SERVICE WORKSHOP</small></span></a>
+  <div class="side-label">WORKSPACE</div>
+  <nav class="nav">
+    <button class="nav-item active" data-page="overview"><i>◫</i>Overview</button>
+    <button class="nav-item" data-page="jobs"><i>▤</i>Service jobs</button>
+    <button class="nav-item" data-page="vehicles"><i>▱</i>Vehicles</button>
+    <button class="nav-item" data-page="customers"><i>♙</i>Customers</button>
+    <button class="nav-item" data-page="invoices"><i>▧</i>Invoices</button>
+  </nav>
+  <div class="sidebar-bottom"><div class="workshop-card"><span class="live-dot"></span><div><b>Workshop desk</b><small>Local workspace</small></div></div>
+  <a href="/privacy.html">Privacy policy</a><a href="/terms.html">Terms & conditions</a></div>
+</aside>
+<main class="main">
+<header class="topbar"><button class="mobile-menu" id="menuBtn">☰</button><div class="crumb">WORKSPACE <span>/</span> <b id="pageCrumb">OVERVIEW</b></div><div class="top-actions"><span class="today" id="today"></span><span class="avatar">G10</span></div></header>
+<section class="page active" id="page-overview">
+  <div class="page-heading"><div><div class="eyebrow">WORKSHOP CONTROL / 01</div><h1>Good work starts<br><em>with a clear view.</em></h1><p>Your service desk, in one place.</p></div><button class="btn btn-primary" data-action="new-job">＋ New service job</button></div>
+  <div class="metric-grid">
+    <article class="metric"><div class="metric-top">REGISTERED CUSTOMERS <span>01</span></div><strong id="mCustomers">0</strong><small>Customer records</small></article>
+    <article class="metric"><div class="metric-top">VEHICLES ON FILE <span>02</span></div><strong id="mVehicles">0</strong><small>Registered vehicles</small></article>
+    <article class="metric"><div class="metric-top">ACTIVE SERVICE JOBS <span>03</span></div><strong id="mActive">0</strong><small>Not yet completed</small></article>
+    <article class="metric metric-dark"><div class="metric-top">TOTAL INVOICED <span>04</span></div><strong id="mBilled">₹0</strong><small>From saved invoices</small></article>
+  </div>
+  <div class="section-head"><div><div class="eyebrow">LIVE OPERATIONS</div><h2>Recent service jobs</h2></div><button class="text-button" data-page="jobs">View all jobs ↗</button></div>
+  <div class="table-wrap"><table><thead><tr><th>JOB / VEHICLE</th><th>CUSTOMER</th><th>REPORTED ISSUE</th><th>STATUS</th><th>CREATED</th><th></th></tr></thead><tbody id="recentJobs"><tr><td colspan="6" class="empty">No service jobs yet. Create your first job to get started.</td></tr></tbody></table></div>
+  <div class="bottom-grid"><div class="note-panel"><div class="eyebrow">WORKFLOW</div><h3>From intake<br>to handover.</h3><p>Record the complaint, inspect the vehicle, add parts and labour, then issue a clear invoice.</p><div class="workflow"><span>01 INTAKE</span><b>→</b><span>02 SERVICE</span><b>→</b><span>03 HANDOVER</span></div></div><div class="note-panel note-light"><div class="eyebrow">SYSTEM STATUS</div><h3>Records stay<br>on this machine.</h3><p>Customer, vehicle, job and invoice data are saved in the local JSON data store.</p><span class="status-line"><i class="live-dot"></i> LOCAL STORAGE CONNECTED</span></div></div>
+</section>
+<section class="page" id="page-customers"><div class="page-heading compact"><div><div class="eyebrow">DIRECTORY / 02</div><h1>Customer <em>records.</em></h1><p>People behind every vehicle in the workshop.</p></div><button class="btn btn-primary" data-action="new-customer">＋ Add customer</button></div><div class="toolbar"><input id="customerSearch" placeholder="Search name, phone or email"><span id="customerCount" class="count-label">0 RECORDS</span></div><div class="table-wrap"><table><thead><tr><th>CUSTOMER</th><th>PHONE</th><th>EMAIL</th><th>ADDRESS</th><th></th></tr></thead><tbody id="customersTable"></tbody></table></div></section>
+<section class="page" id="page-vehicles"><div class="page-heading compact"><div><div class="eyebrow">FLEET REGISTER / 03</div><h1>Vehicle <em>records.</em></h1><p>Every registration connected to its owner.</p></div><button class="btn btn-primary" data-action="new-vehicle">＋ Add vehicle</button></div><div class="toolbar"><input id="vehicleSearch" placeholder="Search registration, make or owner"><span id="vehicleCount" class="count-label">0 VEHICLES</span></div><div class="table-wrap"><table><thead><tr><th>REGISTRATION</th><th>VEHICLE</th><th>OWNER</th><th>YEAR</th><th>FUEL</th><th></th></tr></thead><tbody id="vehiclesTable"></tbody></table></div></section>
+<section class="page" id="page-jobs"><div class="page-heading compact"><div><div class="eyebrow">WORKSHOP QUEUE / 04</div><h1>Service <em>jobs.</em></h1><p>Track work from vehicle intake to customer handover.</p></div><button class="btn btn-primary" data-action="new-job">＋ New service job</button></div><div class="toolbar"><input id="jobSearch" placeholder="Search job, registration or complaint"><select id="statusFilter"><option value="">All statuses</option><option>RECEIVED</option><option>INSPECTION</option><option>IN_PROGRESS</option><option>READY</option><option>COMPLETED</option><option>CANCELLED</option></select><span id="jobCount" class="count-label"></span></div><div class="table-wrap"><table><thead><tr><th>JOB / VEHICLE</th><th>CUSTOMER</th><th>COMPLAINT</th><th>STATUS</th><th>ESTIMATE</th><th></th></tr></thead><tbody id="jobsTable"></tbody></table></div></section>
+<section class="page" id="page-invoices"><div class="page-heading compact"><div><div class="eyebrow">BILLING / 05</div><h1>Issued <em>invoices.</em></h1><p>Transparent totals for completed workshop work.</p></div></div><div class="table-wrap"><table><thead><tr><th>INVOICE</th><th>JOB</th><th>ISSUED</th><th>SUBTOTAL</th><th>TAX</th><th>TOTAL</th><th></th></tr></thead><tbody id="invoicesTable"></tbody></table></div></section>
+<footer class="footer"><span>FORGE SERVICE · GROUP 10</span><span>ACADEMIC PROJECT · LOCAL INSTANCE</span></footer>
+</main></div>
+<div class="toast" id="toast"></div><div class="modal-backdrop" id="modalBackdrop"><div class="modal" id="modal"><div class="modal-head"><div><div class="eyebrow" id="modalEyebrow">WORKSHOP</div><h2 id="modalTitle">New record</h2></div><button class="icon-button" id="closeModal">×</button></div><div id="modalBody"></div></div></div>
+<script src="/js/app.js"></script>
+</body></html>
